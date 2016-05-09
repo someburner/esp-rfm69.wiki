@@ -70,3 +70,8 @@ Your MQTT client should read out the `testmsg[]` char array in [mqtt/app.c](http
 -----------------------
 
 The current configuration isn't very advanced and should probably be changed depending on your needs. If you need to add more topics or subs, you'll want to go into [mqtt/app.c](https://github.com/someburner/esp-rfm69/blob/master/app/mqtt/app.c) and modify the `void mqtt_setup_topics()` function to add topics. 
+If your broker needs username/password to connect, change the MQTT_InitClient function in [mqtt/app.c] (around line 218) to
+
+```
+MQTT_InitClient(&mqtt_client, "user_dev0", "username", "VerySecretPassword", 120, 1); //last bit sets cleanSession flag
+```

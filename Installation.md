@@ -35,7 +35,7 @@ In addition to the above, configure the following as desired:
    - **STA_SSID**: Pre-configure a WiFi SSID to connect to
    - **STA_PASS**: password for above
    - **RFM_INTR_PIN**: ESP pin # for DIO0 on RFM69 (uses GPIO4 by default)
-   - **RFM69_FREQ**: 91 = 915MHz; 43 = 433MHz
+   - **RFM69_FREQ**: 91 = 915MHz; 86 = 868 MHz; 43 = 433MHz
    - **RFM69_NET_ID**: RFM69 network ID, 1-254
    - **RFM69_NODE_ID**: RFM69 ID to use for this ESP8266
    - **RFM69_DEV_ID**: Default Node ID to send packets to
@@ -55,6 +55,8 @@ The result is 'spiffy_rom.bin', which then gets copied to the /bin folder and fl
 
 *Usage*:
 ```
+mkdir -p tools/spiffy-compressor/spiffy/build
+mkdir -p tools/spiffy-compressor/build
 make clean-spiffy
 make spiffy
 ```

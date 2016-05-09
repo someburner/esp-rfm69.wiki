@@ -64,7 +64,7 @@
    ```
 
 
-2. Build the project
+3. Build the project
 
    Make sure spiffy has been built (`make spiffy`), then run:
 

@@ -1,23 +1,20 @@
-#Moteino OTA Updates
------------------------
+# Moteino OTA Updates
 
 This file describes the Moteino OTA firmware update process.
 
 
-##Prerequisites
------------------------
+## Prerequisites
 
 1. Properly connected and configured RFM69 module for ESP8266 (see README)
 2. Matching frequency Moteino with [DualOptiBoot bootloader](https://github.com/LowPowerLab/DualOptiboot) and configured with matching security key
 3. Compiled Moteino .hex FW file
 
 
-##Prep
------------------------
+## Prep
 
-1. Convert your Moteino .hex FW to a .bin. For this I use hex2bin on Linux, but there are probably other tools for other platforms, so find one that suits your system.
+1. Convert your Moteino .hex FW to a .bin. For this I use [hex2bin](https://github.com/someburner/hex2bin) on Linux, but there are probably other tools for other platforms, so find one that suits your system.
 
-2. Connect to the ESP8266, open a web browser, and go to your configured host, which is http://smart.rfm.com/ or http://192.168.4.1/ by default. 
+2. Connect to the ESP8266, open a web browser, and go to your configured host, which is http://smart.rfm.com/ or http://192.168.4.1/ by default.
 
 **Note**: There is an issue with the CGI code and you might not be able to access the web console with the domain name.
 
@@ -33,8 +30,7 @@ This file describes the Moteino OTA firmware update process.
 5. Drag your FW file to the dropzone. Uploading should begin immediately. At 100%, sit tight for second and wait for the filesystem to refresh the files.
 
 
-##The Update
------------------------
+## The Update
 
 1. Once you have at least one binary you'd like to flash on SPIFFS, go back
 	to the browser and navigate to the 'RFM OTA' tab.
@@ -48,12 +44,12 @@ This file describes the Moteino OTA firmware update process.
 5. OTA will commence and complete on its own. If your ESP8266 is connected via UART, you can monitor the debug output.
 
 
-##Sample Output
------------------------
+## Sample Output
 
-##Seq 0
+### Seq 0
 
 **ESP8266:**
+
 ```
 fw init
 rfm_begin_ota
@@ -63,11 +59,13 @@ generate_next_OTA_msg: state 1
 ```
 
 **Moteino:**
+
 ```
 FLX?OK (ACK sent)
 ```
 
 **ESP8266:**
+
 ```
 process_rfm_ota_msg:
 	FLXOK rx
@@ -85,6 +83,7 @@ tx sent    ---> Try 3
 ```
 
 **Moteino:**
+
 ```
 FLX?OK (ACK sent)     ---> Try 1/2 resp?
 got FLX:_:___        ---> Try 3 received

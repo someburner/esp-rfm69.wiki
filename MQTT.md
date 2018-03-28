@@ -1,30 +1,32 @@
-#General
------------------------
+# General
 
 This project uses [esp_mqtt](https://github.com/tuanpmt/esp_mqtt). I haven't made an MQTT page on the HTML, so it needs to be configured in the Makefile and by editing some code in [mqtt/app.c](https://github.com/someburner/esp-rfm69/blob/master/app/mqtt/app.c).
 
 
-##Configuring
------------------------
+## Configuring
 
 First, we need to define some things in the main [Makefile](https://github.com/someburner/esp-rfm69/blob/master/Makefile)
 
-1. Set MQTT_ENABLE to 1
+### 1. Set MQTT_ENABLE to 1
 
 `MQTT_ENABLE				= 1`
 
-2. Set MQTT_SUB_COUNT to the total number of topics you want to *SUBSCRIBE* to. For example, we'll use 2.
+### 2. Set MQTT_SUB_COUNT to the total number of topics you want to *SUBSCRIBE* to.
+
+For example, we'll use 2.
 
 `MQTT_SUB_COUNT				= 2`
 
-3. For the number of subscriptions you want, list each out with MQTT_SUB_TOPIC0 and replace 0 with 1-N where N is MQTT_SUB_COUNT. So for example:
+### 3. For the number of subscriptions you want, list each out with MQTT_SUB_TOPIC0 and replace 0 with 1-N where N is MQTT_SUB_COUNT.
+
+So for example:
 
 ```
 MQTT_SUB_TOPIC1		?= esp-rfm69-sub1
 MQTT_SUB_TOPIC2		?= esp-rfm69-sub2
 ```
 
-4. Do steps 2 and 3 for your publish topics (not totally necessary, but for the sake of consistency we'll do it)
+4. Do steps 2 and 3 for your publish topics (not necessary, but for the sake of consistency we'll do it)
 
 ```
 MQTT_PUB_COUNT		= 1
@@ -42,7 +44,7 @@ DEFAULT_MQTT_IP		?= 1.2.3.4
 MQTT_HOST_NAME		?= iot.eclipse.org #public broker
 ```
 
-6. Test it out!
+### 6. Test it out!
 
 Using the configuration above, the ESP8266 will connect to a public MQTT broker (provided by Eclipse). To test it out, get an MQTT client (such as Mosquitto) and try publishing to the device. 
 
@@ -66,11 +68,10 @@ Your MQTT client should read out the `testmsg[]` char array in [mqtt/app.c](http
 
 
 
-##More info
------------------------
+## More info
 
-The current configuration isn't very advanced and should probably be changed depending on your needs. If you need to add more topics or subs, you'll want to go into [mqtt/app.c](https://github.com/someburner/esp-rfm69/blob/master/app/mqtt/app.c) and modify the `void mqtt_setup_topics()` function to add topics. 
-If your broker needs username/password to connect, change the MQTT_InitClient function in [mqtt/app.c] (around line 218) to
+The current configuration for MQTT is obtuse, and really just there as proof-of-concept. Don't expect it to work well. But if you need to add more topics or subs, you'll want to go into [mqtt/app.c](https://github.com/someburner/esp-rfm69/blob/master/app/mqtt/app.c) and modify the `void mqtt_setup_topics()` function to add topics. 
+If your broker needs username/password to connect, change the MQTT_InitClient function in [mqtt/app.c] (around line 218) to:
 
 ```
 MQTT_InitClient(&mqtt_client, "user_dev0", "username", "VerySecretPassword", 120, 1); //last bit sets cleanSession flag
